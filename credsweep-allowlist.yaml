@@ -1,0 +1,52 @@
+allow:
+  - fingerprint: 474f6881b20a0856d5cf90858351ff85e56bc2a1089164fb2630dbef7a0cf728
+    reason: >-
+      testdata/demo/annex-d-reader-key.pem:1: The reader's ephemeral private key of the ISO/IEC 18013-5 Annex D worked example, published in the standard and in Multipaz's TestVectors.kt (testdata/iso18013-5). Needed to check the example's device MAC. Not a secret.
+  - fingerprint: 02f519b4056f44f84c5cc809562e80ae7c2d8ffe51f61aeec5060e4d27d009b3
+    reason: >-
+      testdata/demo/presentation.txt:1: The SD-JWT VC draft's example presentation (Figure 8), used by the README examples. Test vector, not a credential.
+  - fingerprint: 6e807a07306b99999f462426c9b026f52c2928af178d3afaa60b231806832be8
+    reason: >-
+      testdata/demo/presentation.txt:1: The SD-JWT VC draft's example presentation (Figure 8), used by the README examples. Test vector, not a credential.
+  - fingerprint: 34ba542febc01ce0150346ebe76c8d56954c09d68f45bf6c23b2f25bb28107ad
+    reason: >-
+      testdata/eudi/pid-dev.txt:1: A PID of a test identity from the EUDI reference implementation's development issuer, as published in eu-digital-identity-wallet/eudi-lib-jvm-sdjwt-kt (testdata/eudi/README.md). It expired on 2025-01-01. Test vector.
+  - fingerprint: 7e1d14ff751313940c7b9ad9ea369fdfd891716bce6a4b21b4847377f343b7cf
+    reason: >-
+      testdata/rfc9901/examples.json:4: An SD-JWT example from RFC 9901, signed with the example key the RFC publishes in Appendix A.5. Test vector, not a credential.
+  - fingerprint: 7a04744f276607b7738e9fb3a43fb86bfefafad7bef8a8e708c935dab3e6af6c
+    reason: >-
+      testdata/rfc9901/examples.json:8: An SD-JWT example from RFC 9901, signed with the example key the RFC publishes in Appendix A.5. Test vector, not a credential.
+  - fingerprint: 87045c1dd7857e0f953311be551480aa0bfdacc5e781bc2166f39b2d571ae5b4
+    reason: >-
+      testdata/rfc9901/examples.json:43: An SD-JWT example from RFC 9901, signed with the example key the RFC publishes in Appendix A.5. Test vector, not a credential.
+  - fingerprint: 8b498aace85cfe19c397c9accf3bc5e109543ff63c433b2fbbe82327e3b227e1
+    reason: >-
+      testdata/rfc9901/examples.json:56: An SD-JWT example from RFC 9901, signed with the example key the RFC publishes in Appendix A.5. Test vector, not a credential.
+  - fingerprint: f062be6c1086f7eca0d2e0ba3a73c6828904ed328e6f8468fd079d94bc29da4d
+    reason: >-
+      testdata/rfc9901/examples.json:86: An SD-JWT example from RFC 9901, signed with the example key the RFC publishes in Appendix A.5. Test vector, not a credential.
+  - fingerprint: 1f3b3dc1a2436d3956285040ecbc307ac42fd247ffed2e8c29ec08c838d62c32
+    reason: >-
+      testdata/rfc9901/examples.json:90: An SD-JWT example from RFC 9901, signed with the example key the RFC publishes in Appendix A.5. Test vector, not a credential.
+  - fingerprint: 7c3f3cd3a5f006701bfee0cb2aac3cb86d3964dea3506dceb92703280c5d2aa2
+    reason: >-
+      testdata/rfc9901/examples.json:114: An SD-JWT example from RFC 9901, signed with the example key the RFC publishes in Appendix A.5. Test vector, not a credential.
+  - fingerprint: 49c69da772955f46bc0900742e8608a310ef401c33e636026bf414466edda24e
+    reason: >-
+      testdata/rfc9901/examples.json:118: An SD-JWT example from RFC 9901, signed with the example key the RFC publishes in Appendix A.5. Test vector, not a credential.
+  - fingerprint: 5bec75c76fa65b412a40f81361247e42a81be8b44323c44cbbfa8993e3ef8fb7
+    reason: >-
+      testdata/sd-jwt-vc/examples.json:4: An SD-JWT VC example from draft-ietf-oauth-sd-jwt-vc-27, signed with the example key of its Figure 14. Test vector, not a credential.
+  - fingerprint: 1eb2fb2556ed2db0583985b08338acf65a4bf4418b01ea8e3b6b0056f985556b
+    reason: >-
+      testdata/sd-jwt-vc/examples.json:8: An SD-JWT VC example from draft-ietf-oauth-sd-jwt-vc-27, signed with the example key of its Figure 14. Test vector, not a credential.
+  - fingerprint: 86a20465643287b2332bc835f7ea5df424cf68f0eff0768fc4664d80f12bf0b4
+    reason: >-
+      testdata/sd-jwt-vc/examples.json:33: An SD-JWT VC example from draft-ietf-oauth-sd-jwt-vc-27, signed with the example key of its Figure 14. Test vector, not a credential.
+  - fingerprint: daded97f0077968d2178eb76578832a6319a6737f719c7c20a6ea722ecc9baf8
+    reason: >-
+      testdata/sd-jwt-vc/examples.json:50: An SD-JWT VC example from draft-ietf-oauth-sd-jwt-vc-27, signed with the example key of its Figure 14. Test vector, not a credential.
+  - fingerprint: e608dab84c0322b80ee3d7e004754b4b9dd9fcaffd51d7aad70ed20ce333af50
+    reason: >-
+      testdata/sd-jwt-vc/examples.json:54: An SD-JWT VC example from draft-ietf-oauth-sd-jwt-vc-27, signed with the example key of its Figure 14. Test vector, not a credential.

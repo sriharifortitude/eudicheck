@@ -91,4 +91,4 @@ jobs:
         with:
           go-version-file: go.mod
       - run: go install github.com/sriharifortitude/credsweep/cmd/credsweep@v0.1.5
-      - run: credsweep scan .
+      - run: credsweep scan --allowlist credsweep-allowlist.yaml .
