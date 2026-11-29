@@ -1,0 +1,21 @@
+{
+ "issuer": "https://example.com",
+ "jwks": {
+  "keys": [
+   {
+    "kid": "doc-signer-05-25-2022",
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "b28d4MwZMjw8-00CG4xfnn9SLMVMM19SlqZpVb_uNtQ",
+    "y": "Xv5zWwuoaTgdS6hV43yI6gBwTnjukmFQQnJ_kCxzqk8"
+   },
+   {
+    "kid": "doc-signer-06-05-2025",
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "DfjUx4WHBds61vGbqUQhsy3FGX13fAS13QWh2EHIkX8",
+    "y": "NfqJt9Kp0EA93xq9ysO80DRZ_hCGlISz-pYLgv4RFvg"
+   }
+  ]
+ }
+}

@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The Multipaz commit the ISO/IEC 18013-5 Annex D vectors were taken from.
+  MULTIPAZ_SHA: d1a74c403bcd512f545c536070b1db57bfafa351
+
+jobs:
+  checks:
+    name: vet, staticcheck, tests, the README's examples (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: go.mod
+      - run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - run: go install honnef.co/go/tools/cmd/staticcheck@v0.8.1 && staticcheck ./...
+      - run: go test -count=1 ./...
+      - run: go test -race -count=1 ./...
+        if: runner.os == 'Linux'
+      - run: go build -o bin/ ./cmd/eudicheck
+      - name: the README's examples must be what the binary prints
+        run: |
+          PY=$(command -v python3 || command -v python)
+          "$PY" scripts/check_readme.py bin/eudicheck
+
+  vectors:
+    name: the test vectors are what their sources publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: fetch RFC 9901, SD-JWT VC draft 27, and Multipaz at the pinned commit
+        run: |
+          curl -fsSL -o rfc9901.txt https://www.rfc-editor.org/rfc/rfc9901.txt
+          curl -fsSL -o sd-jwt-vc.txt https://www.ietf.org/archive/id/draft-ietf-oauth-sd-jwt-vc-27.txt
+          git init -q multipaz
+          git -C multipaz fetch -q --depth 1 https://github.com/openwallet-foundation/multipaz "$MULTIPAZ_SHA"
+          git -C multipaz checkout -q FETCH_HEAD
+      - run: python3 scripts/extract_examples.py rfc9901.txt testdata/rfc9901/examples.json
+      - run: python3 scripts/extract_examples.py sd-jwt-vc.txt testdata/sd-jwt-vc/examples.json
+      - run: python3 scripts/extract_annex_d.py multipaz/multipaz/src/commonTest/kotlin/org/multipaz/mdoc/TestVectors.kt testdata/iso18013-5/annex-d.json
+      - run: git diff --exit-code testdata
+
+  fuzz:
+    name: fuzz the CBOR decoder
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: go.mod
+      - run: go test -run '^$' -fuzz '^FuzzDecode$' -fuzztime 120s ./internal/cbor
+
+  secrets:
+    name: credsweep over the full commit history
+    runs-on: ubuntu-latest
+    steps:
+      # A shallow clone would let credsweep report a false all-clear.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: go.mod
+      - run: go install github.com/sriharifortitude/credsweep/cmd/credsweep@v0.1.5
+      - run: credsweep scan .
