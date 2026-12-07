@@ -15,6 +15,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"runtime/debug"
 	"sort"
 	"strings"
 	"time"
@@ -86,7 +87,7 @@ func run(args []string, stdin io.Reader, stdout, stderr io.Writer) int {
 	}
 	switch args[0] {
 	case "version":
-		fmt.Fprintf(stdout, "eudicheck %s\n", version)
+		fmt.Fprintf(stdout, "eudicheck %s\n", versionString())
 		return 0
 	case "help", "-h", "--help":
 		fmt.Fprint(stdout, usage)
@@ -575,4 +576,17 @@ func safe(s string) string {
 		}
 	}
 	return b.String()
+}
+
+// versionString is the version set when linking, or else the one Go recorded for the module
+// the binary was built from: "v0.1.1" for go install ...@v0.1.1, or one made from the
+// repository's history for a local build.
+func versionString() string {
+	if version != "dev" {
+		return version
+	}
+	if bi, ok := debug.ReadBuildInfo(); ok && bi.Main.Version != "" && bi.Main.Version != "(devel)" {
+		return bi.Main.Version
+	}
+	return version
 }
